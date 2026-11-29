@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -111,6 +112,7 @@ jobs:
             apps/desktop/release/**/*.msix
             apps/desktop/release/**/*.zip
             dist-pack/*.tgz
+          retention-days: 1
 
       - name: Upload bridge-linux
         if: matrix.kind == 'linux'
@@ -121,6 +123,7 @@ jobs:
             apps/desktop/release/**/*.deb
             apps/desktop/release/**/*.AppImage
             apps/desktop/release/**/*.flatpak
+          retention-days: 1
 
       - name: Upload bridge-macos
         if: matrix.kind == 'mac'
@@ -128,6 +131,7 @@ jobs:
         with:
           name: bridge-macos
           path: apps/desktop/release/**/*.dmg
+          retention-days: 1
 
   publish:
     name: Publish GitHub Release
