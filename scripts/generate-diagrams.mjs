@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url"
 import {
   prepareThemedMermaidSvg,
   prepareThemedMermaidSvgDualOutput,
-} from "@dev-centr/mermaid-svg-css-vars"
+} from "@devcentr/mermaid-svg-css-vars"
 
 const check = process.argv.includes("--check")
 const root = resolve(import.meta.dirname, "..")

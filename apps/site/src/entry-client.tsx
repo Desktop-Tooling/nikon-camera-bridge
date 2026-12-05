@@ -1,6 +1,6 @@
 // @refresh reload
 import { mount, StartClient } from "@solidjs/start/client";
-import { upgradeThemedSvgImages } from "@dev-centr/themed-svg/runtime";
+import { upgradeThemedSvgImages } from "@devcentr/themed-svg/runtime";
 
 mount(() => <StartClient />, document.getElementById("app")!);
 

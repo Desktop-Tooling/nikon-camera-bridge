@@ -9,5 +9,5 @@ allowBuilds:
   puppeteer: true
 
 minimumReleaseAgeExclude:
-  - '@dev-centr/mermaid-svg-css-vars@0.1.2'
-  - '@dev-centr/themed-svg@0.1.1'
+  - '@devcentr/mermaid-svg-css-vars@0.1.2'
+  - '@devcentr/themed-svg@0.1.1'
