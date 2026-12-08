@@ -20,6 +20,12 @@ importers:
 
   apps/desktop:
     dependencies:
+      '@dev-centr/configui-web':
+        specifier: github:dev-centr/configui-binders#2be7284245137d4a9c719438a5b51108e50aac6e&path:/web
+        version: https://codeload.github.com/dev-centr/configui-binders/tar.gz/2be7284245137d4a9c719438a5b51108e50aac6e#path:/web(solid-js@1.9.12)
+      '@devcentr/app-essentials':
+        specifier: github:dev-centr/app-essentials#b2efb6c4157d5a69f3e7a8de5c2042338f1320aa
+        version: https://codeload.github.com/dev-centr/app-essentials/tar.gz/b2efb6c4157d5a69f3e7a8de5c2042338f1320aa
       '@nikon-camera-bridge/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -265,6 +271,17 @@ packages:
 
   '@deno/shim-deno@0.19.2':
     resolution: {integrity: sha512-q3VTHl44ad8T2Tw2SpeAvghdGOjlnLPDNO2cpOxwMrBE/PVas6geWpbpIgrM+czOCH0yejp0yi8OaTuB+NU40Q==}
+
+  '@dev-centr/configui-web@https://codeload.github.com/dev-centr/configui-binders/tar.gz/2be7284245137d4a9c719438a5b51108e50aac6e#path:/web':
+    resolution: {gitHosted: true, integrity: sha512-1p1Ru0fp/LIb6OnAtGjohCdR/TWYBpCnLeANEJEA5GLs2TEKbk4upptNKiAM0b60NKuhxrDQewjgskrAIw17RQ==, path: /web, tarball: https://codeload.github.com/dev-centr/configui-binders/tar.gz/2be7284245137d4a9c719438a5b51108e50aac6e}
+    version: 0.2.0
+    peerDependencies:
+      solid-js: '>=1.9.0 <3.0.0'
+
+  '@devcentr/app-essentials@https://codeload.github.com/dev-centr/app-essentials/tar.gz/b2efb6c4157d5a69f3e7a8de5c2042338f1320aa':
+    resolution: {gitHosted: true, integrity: sha512-1VtLvQ4DN2hUrmz/VeMBq/+2p8I/ET6NZ+L6Lnle30pfKXjLeGBOxBtrzahPC26lrdSXGXP0WoF5PaTYU3ycGA==, tarball: https://codeload.github.com/dev-centr/app-essentials/tar.gz/b2efb6c4157d5a69f3e7a8de5c2042338f1320aa}
+    version: 0.1.0
+    engines: {node: '>=20'}
 
   '@devcentr/mermaid-svg-css-vars@0.1.2':
     resolution: {integrity: sha512-46f/xS5VllUwXNjO2cFjLy+t81rAM5Oq0+2UVipIoC2ihPGvsZGe9FBgs6QDY16R16b1mflw0buCzKzbOFMYYg==}
@@ -5206,6 +5223,12 @@ snapshots:
     dependencies:
       '@deno/shim-deno-test': 0.5.0
       which: 4.0.0
+
+  '@dev-centr/configui-web@https://codeload.github.com/dev-centr/configui-binders/tar.gz/2be7284245137d4a9c719438a5b51108e50aac6e#path:/web(solid-js@1.9.12)':
+    dependencies:
+      solid-js: 1.9.12
+
+  '@devcentr/app-essentials@https://codeload.github.com/dev-centr/app-essentials/tar.gz/b2efb6c4157d5a69f3e7a8de5c2042338f1320aa': {}
 
   '@devcentr/mermaid-svg-css-vars@0.1.2':
     dependencies:

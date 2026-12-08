@@ -123,3 +123,12 @@ code {
   border-radius: 4px;
   border: 1px solid var(--border);
 }
+
+#updates-diagnostics-host {
+  --card: #12151c;
+  --border: #2a3140;
+  --foreground: #e8ecf4;
+  --muted: rgba(255, 255, 255, 0.06);
+  --primary: #5b8cff;
+  --secondary: #222938;
+}

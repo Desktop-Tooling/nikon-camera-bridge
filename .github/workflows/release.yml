@@ -138,6 +138,20 @@ jobs:
     needs: [packages, desktop]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: dev-centr/app-essentials
+          ref: v0.1.0
+          path: .tools/app-essentials
+
+      - uses: actions/checkout@v7
+        with:
+          path: repo
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
       - name: Download all bridge artifacts
         uses: actions/download-artifact@v8
         with:
@@ -154,11 +168,23 @@ jobs:
           \) -print -exec cp {} release-assets/ \;
           ls -la release-assets
 
-      - name: Render WinGet + Homebrew manifests
+      - name: Render WinGet + Homebrew manifests & latest.json
         env:
           VERSION: ${{ github.ref_name }}
           ASSETS_DIR: release-assets
-        run: node scripts/render-winget.mjs && node scripts/render-homebrew-cask.mjs
+        run: |
+          cd repo
+          node scripts/render-winget.mjs && node scripts/render-homebrew-cask.mjs
+          cd ..
+          TAG="${{ github.ref_name }}"
+          VER="${TAG#v}"
+          node .tools/app-essentials/scripts/emit-update-feed.mjs \
+            --app nikon-camera-bridge \
+            --version "$VER" \
+            --repo Desktop-Tooling/nikon-camera-bridge \
+            --tag "$TAG" \
+            --dir release-assets \
+            --out release-assets
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3

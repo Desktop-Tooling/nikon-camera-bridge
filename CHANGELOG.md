@@ -4,6 +4,7 @@
 
 ### Added
 
+- **Updates & Diagnostics (`app-essentials`):** Added `@devcentr/app-essentials/electron` + `@devcentr/configui-web/dom` integration in the desktop shell (`Settings — Updates & Diagnostics`) with verified GitHub Release update handling, rotating diagnostics logs, redacted debug copy/export, and external log links.
 - **Site crawlability:** `apps/site` writes `/robots.txt` and `/sitemap.xml` from the shared prerender route list (`/` and `/about`) with absolute `https://desktop-tooling.github.io/nikon-camera-bridge/` URLs.
 
 ### Changed

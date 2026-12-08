@@ -1,4 +1,5 @@
 import './style.css'
+import { mountUpdatesDiagnosticsPanel } from '@dev-centr/configui-web/dom'
 
 const statusEl = document.querySelector<HTMLParagraphElement>('#status')!
 const exclusiveBtn = document.querySelector<HTMLButtonElement>('#exclusive')!
@@ -24,3 +25,18 @@ virtualBtn.addEventListener('click', async () => {
 })
 
 void refresh()
+
+const updatesHost = document.querySelector<HTMLElement>('#updates-diagnostics-host')
+const essentialsBridge = (
+  window as unknown as {
+    appEssentials?: Parameters<typeof mountUpdatesDiagnosticsPanel>[1]['bridge']
+  }
+).appEssentials
+if (updatesHost && essentialsBridge) {
+  mountUpdatesDiagnosticsPanel(updatesHost, {
+    bridge: essentialsBridge,
+    onOpenExternal: (url) => {
+      void essentialsBridge.openExternal?.(url)
+    },
+  })
+}

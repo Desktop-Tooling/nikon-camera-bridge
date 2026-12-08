@@ -1,4 +1,4 @@
-import { app, shell, BrowserWindow, ipcMain } from 'electron'
+import { app, shell, BrowserWindow, ipcMain, clipboard } from 'electron'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { createInitialBridgeState, type BridgeState } from '@nikon-camera-bridge/core'
@@ -52,7 +52,32 @@ function createWindow(): void {
   }
 }
 
-app.whenReady().then(() => {
+let essentialsManager: { logEvent: (level: 'debug' | 'info' | 'warn' | 'error', message: string) => Promise<void> | void } | null = null
+
+app.whenReady().then(async () => {
+  const { initElectronAppEssentials } = await import('@devcentr/app-essentials/electron')
+  essentialsManager = initElectronAppEssentials(
+    {
+      app: {
+        getVersion: () => app.getVersion(),
+        getPath: (name) => app.getPath(name as Parameters<typeof app.getPath>[0]),
+        quit: () => app.quit(),
+      },
+      ipcMain,
+      clipboard,
+      shell,
+    },
+    {
+      appId: 'nikon-camera-bridge',
+      appName: 'Webcam Bridge for Nikon',
+      version: app.getVersion(),
+      toolkit: 'electron',
+      repoSlug: 'Desktop-Tooling/nikon-camera-bridge',
+      daemonStatusProvider: () =>
+        `exclusive=${String(bridgeState.exclusiveAcquired)}, virtualCam=${String(bridgeState.virtualCameraActive)}`,
+    }
+  )
+
   createWindow()
 
   app.on('activate', () => {
@@ -75,6 +100,7 @@ ipcMain.handle('bridge:setExclusive', async (_event, acquire: boolean) => {
   bridgeState.lastMessage = acquire
     ? 'Exclusive mode toggled on (stub). A future build will negotiate WinUSB or the still-image stack so Webcam Utility releases the device.'
     : 'Exclusive mode toggled off (stub).'
+  essentialsManager?.logEvent('info', `exclusive=${String(bridgeState.exclusiveAcquired)}`)
   return { ...bridgeState }
 })
 
@@ -83,5 +109,6 @@ ipcMain.handle('bridge:setVirtualCamera', async (_event, active: boolean) => {
   bridgeState.lastMessage = active
     ? `Virtual camera path toggled on (stub). ${VIDEO_ADAPTER_NOTES}`
     : 'Virtual camera path toggled off (stub).'
+  essentialsManager?.logEvent('info', `virtualCam=${String(bridgeState.virtualCameraActive)}`)
   return { ...bridgeState }
 })
